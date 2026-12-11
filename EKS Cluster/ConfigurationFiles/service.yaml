@@ -5,11 +5,12 @@ metadata:
   labels:
     app: nginx
 spec:
-  ports:
-  - name: http
-    port: 80
-    protocol: TCP
-    targetPort: 80
+  type: LoadBalancer
+  sessionAffinity: ClientIP
   selector:
     app: nginx
-  type: LoadBalancer
+  ports:
+  - name: http
+    protocol: TCP
+    port: 80
+    targetPort: 5000
