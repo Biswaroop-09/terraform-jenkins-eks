@@ -42,7 +42,7 @@ module "eks" {
       min_size      = 1
       max_size      = 3
       desired_size  = 2
-      instances_type = ["t2.small"]
+      instance_types = ["t2.small"]
     }
   }
   tags = {
